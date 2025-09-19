@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tecnologia Hoje</title>
+    <link rel="stylesheet" href="Estilosprincipal.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <img src="Iconssite/iconempresa.png" alt="Logo de Tecnologia" class="site-logo">
+        </div>
+
+        <nav class="main-nav">
+            <ul class="page-nav-links">
+                <li><a href="#about-tech">Sobre</a></li>
+                <li><a href="#components">Componentes</a></li>
+                <li><a href="#software">Software</a></li>
+                <li><a href="#future">Futuro</a></li>
+            </ul>
+        </nav>
+        <div class="header-buttons">
+            <a href="em_andamento.html" class="btn">Outra Página</a>
+        </div>
+    </header>
+
+    <main class="content">
+        <section id="about-tech" class="hero-section">
+            <div class="hero-content">
+                <h1 class="main-title">O Mundo da Tecnologia</h1>
+                <p class="intro-text"> Explore as inovações que moldam nosso presente e futuro. Das gigantes da
+                    indústria como Intel e AMD
+                    até o software que move tudo, a tecnologia está em constante evolução.
+                </p>
+            </div>
+        </section>
+
+        <section id="components">
+            <h2 class="section-title">Componentes e Hardware</h2>
+            <p class="section-description"> Descubra o coração e o cérebro das máquinas: processadores, placas de vídeo
+                e outros componentes
+                essenciais.
+            </p>
+
+            <div class="sub-nav-links">
+                <button class="nav-button" data-category="amd">AMD</button>
+                <button class="nav-button" data-category="intel">Intel</button>
+                <button class="nav-button" data-category="nvidia">NVIDIA</button>
+            </div>
+
+            <div id="tech-cards-container" class="cards-container">
+            </div>
+        </section>
+
+        <section id="software">
+            <h2 class="section-title">Software e Sistemas Operacionais</h2>
+            <p class="section-description">
+                Conheça os softwares que tornam o hardware útil. Explore os sistemas operacionais, aplicativos de
+                produtividade e ferramentas de desenvolvimento.
+            </p>
+            <div class="info-block">
+                <h3>Sistemas Operacionais</h3>
+                <p>
+                    O sistema operacional é a base de qualquer computador, gerenciando o hardware e permitindo que os
+                    programas sejam executados. Os mais populares são o Windows, macOS e as diversas distribuições de
+                    Linux.
+                </p>
+            </div>
+            <div class="info-block">
+                <h3>Desenvolvimento Web</h3>
+                <p>
+                    A web está em constante evolução, com tecnologias como HTML, CSS e JavaScript sendo a espinha dorsal
+                    de quase todos os sites e aplicações que usamos hoje. Frameworks como React e Angular tornam a
+                    criação de interfaces dinâmicas ainda mais eficiente.
+                </p>
+            </div>
+        </section>
+
+        <section id="future">
+            <h2 class="section-title">O Futuro da Tecnologia</h2>
+            <p class="section-description">
+                Explore as tendências que moldarão o amanhã. Da inteligência artificial à computação quântica, a
+                inovação não para.
+            </p>
+            <div class="info-block">
+                <h3>Inteligência Artificial e Machine Learning</h3>
+                <p>
+                    A IA está transformando indústrias inteiras, de carros autônomos à medicina. O aprendizado de
+                    máquina, um subcampo da IA, permite que computadores aprendam com dados e tomem decisões por conta
+                    própria.
+                </p>
+            </div>
+            <div class="info-block">
+                <h3>Computação Quântica</h3>
+                <p>
+                    A computação quântica promete revolucionar a forma como resolvemos problemas complexos, com um poder
+                    de processamento que supera em muito os computadores tradicionais. Ainda em estágio inicial, pode
+                    impactar áreas como a criptografia e a descoberta de novos materiais.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span> <img id="modal-image" src="" alt="Imagem Ampliada">
+            <div class="modal-text">
+                <h3 id="modal-title"></h3>
+                <p id="modal-description"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="Cerebrodosite.js"></script>
+</body>
+
+</html>

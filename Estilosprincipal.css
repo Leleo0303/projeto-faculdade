@@ -1,0 +1,354 @@
+/* Isso faz com que a página role suavemente para as seções, em vez de "pular" de uma vez */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Criamos apelidos para as cores e sombras do nosso site, para ser mais fácil de mudar depois */
+:root {
+    --primary-color: #00aaff; /* A cor principal do site, um azul vibrante */
+    --amd-color: #ff6a00; /* Laranja para a AMD */
+    --intel-color: #0071c5; /* Azul da Intel */
+    --nvidia-color: #76b900; /* Verde da NVIDIA */
+    --dark-bg: #121212; /* A cor de fundo principal, um preto bem escuro */
+    --light-color: #ffffff; /* A cor branca, para textos e outros elementos */
+    --gray-text: #b0b0b0; /* Uma cor cinza para textos secundários */
+    --header-button-color: #cccccc; /* A cor dos botões de navegação do topo, um cinza claro */
+    --card-bg: #1e1e1e; /* O fundo dos retângulos de conteúdo, um cinza escuro */
+    --card-shadow: 0 4px 15px rgba(255, 255, 255, 0.1); /* A sombra branca e suave dos retângulos */
+    --button-shadow-light: 0 2px 5px rgba(255, 255, 255, 0.1); /* A sombra branca dos botões do topo */
+}
+
+/* Estilo geral para o site todo */
+body {
+    font-family: Arial, sans-serif; /* Escolhe o tipo de letra */
+    line-height: 1.6; /* Aumenta o espaço entre as linhas de texto */
+    background-color: var(--dark-bg); /* Define a cor de fundo usando a variável que criamos */
+    color: var(--light-color); /* A cor padrão de todo o texto é branco */
+    margin: 0; /* Remove a margem padrão do navegador */
+    padding-top: 100px; /* Cria um espaço no topo para o cabeçalho, que é fixo */
+}
+
+/* Estilo do cabeçalho, a barra que fica no topo da tela */
+.main-header {
+    position: fixed; /* Deixa o cabeçalho preso no topo da tela */
+    top: 0; /* Alinha o cabeçalho no topo */
+    left: 0; /* Alinha o cabeçalho na esquerda */
+    width: 100%; /* Faz o cabeçalho ocupar toda a largura da tela */
+    height: 100px; /* Define a altura do cabeçalho */
+    background-color: var(--card-bg); /* Usa a cor de fundo dos retângulos, que é um cinza escuro */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3); /* Adiciona uma sombra para dar profundidade */
+    display: flex; /* Transforma o cabeçalho em uma 'caixa flexível' para organizar os itens em linha */
+    justify-content: space-between; /* Espalha os itens nas pontas, deixando um espaço entre eles */
+    align-items: center; /* Alinha os itens no centro, na vertical */
+    padding: 1rem 2rem; /* Adiciona um espaço interno nas laterais */
+    z-index: 1000; /* Garante que o cabeçalho fique por cima de todos os outros elementos */
+}
+
+/* Estilo para a área onde a logo fica */
+.logo-container {
+    display: flex; /* Ajuda a organizar a logo */
+    align-items: center; /* Alinha a logo no centro vertical */
+    margin-left: 2rem; /* Afasta a logo da borda esquerda */
+    margin-top: 25px; /* Empurra a logo para baixo para alinhar com os botões */
+    margin-bottom: 25px; /* Empurra a logo para cima para alinhar com os botões */
+}
+
+/* Estilo da imagem da logo */
+.site-logo {
+    height: 165px; /* Define a altura da logo */
+}
+
+/* Estilo da barra de navegação que contém os botões */
+.main-nav {
+    margin-top: 35px; /* Empurra a barra de navegação para baixo, alinhando-a melhor */
+}
+
+/* Estilo para o grupo de botões */
+.main-nav ul, .header-buttons {
+    display: flex; /* Organiza os botões em uma linha */
+    gap: 2.5rem; /* Aumenta o espaço entre os botões */
+    margin: 0; /* Remove as margens padrão */
+    padding: 0; /* Remove o espaçamento interno padrão */
+}
+
+/* Estilo para cada item da lista (os botões) */
+.main-nav li {
+    list-style: none; /* Remove os pontinhos padrão das listas */
+}
+
+/* Estilo dos links de navegação ("Sobre", "Componentes", etc.) */
+.main-nav a {
+    text-decoration: none; /* Remove a linha debaixo dos links */
+    font-weight: bold; /* Deixa o texto em negrito */
+    color: var(--header-button-color); /* Usa a cor cinza para o texto */
+    border: 1px solid var(--header-button-color); /* Borda cinza */
+    padding: 0.5rem 1rem; /* Espaçamento interno do botão */
+    border-radius: 5px; /* Cantos arredondados */
+    background-color: transparent; /* Deixa o fundo do botão transparente */
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease; /* Animação suave nas mudanças de cor e sombra */
+    box-shadow: var(--button-shadow-light); /* Sombra branca discreta */
+}
+
+/* O que acontece quando o mouse passa por cima dos links */
+.main-nav a:hover {
+    background-color: var(--header-button-color); /* O fundo fica cinza */
+    color: var(--dark-bg); /* O texto fica preto */
+    box-shadow: 0 4px 10px rgba(255, 255, 255, 0.2); /* A sombra fica mais forte */
+}
+
+/* Estilo do botão "Outra Página" */
+.btn {
+    text-decoration: none;
+    border: 1px solid var(--primary-color); /* Borda azul */
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    background-color: transparent;
+    color: var(--primary-color);
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: var(--button-shadow-light);
+}
+
+/* O que acontece quando o mouse passa por cima do botão "Outra Página" */
+.btn:hover {
+    background-color: var(--primary-color); /* O fundo fica azul */
+    color: var(--dark-bg); /* O texto fica preto */
+    box-shadow: 0 4px 10px rgba(0, 170, 255, 0.3); /* A sombra fica mais forte e azulada */
+}
+
+/* Ajusta a posição do grupo de botões "Outra Página" */
+.header-buttons {
+    margin-right: 5rem; /* Afasta o botão da borda direita */
+    margin-top: 35px; /* Alinha com os outros botões de navegação */
+}
+
+/* Estilo do conteúdo principal da página */
+.content {
+    max-width: 1200px; /* Limita a largura do conteúdo para que não fique muito espalhado */
+    margin: 0 auto; /* Centraliza o conteúdo na tela */
+    padding: 2rem; /* Adiciona um espaço interno ao redor do conteúdo */
+}
+
+/* Estilo da seção de destaque, a primeira que aparece depois do cabeçalho */
+.hero-section {
+    position: relative;
+    text-align: center;
+    padding: 4rem 2rem;
+    background-color: var(--card-bg); /* Fundo escuro */
+    border-radius: 15px; /* Cantos arredondados */
+    margin-bottom: 2rem;
+    
+    /* Adiciona a imagem de fundo */
+    background-image: url('Iconssite/855d111fb0c05f8fb1309e63de862137.gif'); /* Define a imagem de fundo e o caminho dela */
+    background-size: cover; /* Faz a imagem cobrir toda a área da seção */
+    background-position: center; /* Centraliza a imagem */
+    background-repeat: no-repeat; /* Evita que a imagem se repita e preencha a tela */
+
+    /* Aplica um efeito para escurecer a imagem e o texto ficar visível */
+    filter: brightness(0.5); /* Diminui o brilho da imagem para 50%, deixando-a mais discreta */
+}
+
+/* Estilo para o conteúdo (texto) que fica dentro da seção de destaque */
+.hero-content {
+    position: relative; /* Define a posição do texto como relativa */
+    z-index: 2; /* Garante que o texto fique por cima da imagem de fundo */
+    color: var(--light-color); /* Define a cor do texto para branco */
+}
+
+/* Estilo dos títulos grandes e dos subtítulos das seções */
+.main-title, .section-title {
+    text-align: center; /* Centraliza o texto */
+    color: var(--light-color); /* Define a cor do texto como branco */
+    margin-bottom: 1rem;
+}
+
+/* Estilo dos textos de introdução e das descrições das seções */
+.intro-text, .section-description {
+    text-align: center;
+    max-width: 800px; /* Limita a largura do texto para ele não ficar muito esticado */
+    margin: 0 auto 2rem;
+    color: var(--light-color); /* Define a cor do texto como branco */
+}
+
+/* Estilo para os botões de navegação das categorias (AMD, Intel, NVIDIA) */
+.sub-nav-links {
+    display: flex; /* Organiza os botões em linha */
+    justify-content: center; /* Centraliza os botões */
+    gap: 1rem; /* Adiciona espaço entre eles */
+    margin-bottom: 2rem;
+}
+
+.nav-button {
+    background-color: var(--card-bg);
+    border: 1px solid #333;
+    padding: 0.5rem 1.5rem;
+    border-radius: 20px; /* Cantos bem arredondados */
+    color: var(--gray-text); /* Cor do texto cinza */
+    cursor: pointer; /* Muda o cursor para uma mãozinha ao passar por cima */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Animação suave para as mudanças de cor */
+}
+
+/* O que acontece quando o mouse passa por cima dos botões de categoria */
+.nav-button:hover {
+    background-color: #333;
+    color: var(--light-color);
+}
+
+/* Novos estilos para cada categoria quando o botão está ativo */
+.nav-button.amd-active {
+    background-color: var(--amd-color);
+    color: var(--dark-bg);
+    border-color: var(--amd-color);
+}
+
+.nav-button.intel-active {
+    background-color: var(--intel-color);
+    color: var(--dark-bg);
+    border-color: var(--intel-color);
+}
+
+.nav-button.nvidia-active {
+    background-color: var(--nvidia-color);
+    color: var(--dark-bg);
+    border-color: var(--nvidia-color);
+}
+
+/* Estilo para a cor do título e borda dos cards de cada categoria */
+.tech-card .amd-title-color {
+    color: var(--amd-color);
+}
+
+.tech-card .intel-title-color {
+    color: var(--intel-color);
+}
+
+.tech-card .nvidia-title-color {
+    color: var(--nvidia-color);
+}
+
+.tech-card.amd-border {
+    border: 1px solid var(--amd-color);
+}
+.tech-card.intel-border {
+    border: 1px solid var(--intel-color);
+}
+.tech-card.nvidia-border {
+    border: 1px solid var(--nvidia-color);
+}
+
+/* Cards (Retângulos) */
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    position: relative;
+    /* Transição suave para a troca de conteúdo */
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+}
+
+/* Classe para o efeito de "desaparecer" */
+.cards-container.fade-out {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+/* Classe para o efeito de "aparecer" */
+.cards-container.fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.tech-card {
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    overflow: hidden;
+    width: 300px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tech-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 30px rgba(255, 255, 255, 0.15);
+}
+
+.card-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-description {
+    padding: 1rem;
+}
+
+.card-description h3 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+.card-description p {
+    font-size: 0.9em;
+    color: var(--gray-text);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: 10px;
+    max-width: 800px;
+    position: relative;
+    text-align: center;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 25px;
+    color: #666;
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover, .close-btn:focus {
+    color: var(--light-color);
+    text-decoration: none;
+}
+
+.modal-image {
+    max-width: 100%;
+    max-height: 400px;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+}
+
+.modal-text h3 {
+    color: var(--primary-color);
+}
+
+.modal-text p {
+    color: var(--gray-text);
+}
